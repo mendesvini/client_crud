@@ -13,7 +13,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
 
 @RestController
-@RequestMapping(value = "/client")
+@RequestMapping(value = "/clients")
 public class ClientController {
     private ClientService clientService;
     @Autowired
@@ -41,7 +41,7 @@ public class ClientController {
         return ResponseEntity.created(uri).body(clientDto);
     }
 
-    @PostMapping(value= "/{id}")
+    @PutMapping(value= "/{id}")
     public ResponseEntity<ClientDto>update(@PathVariable Long id,@Valid @RequestBody ClientDto clientDto){
         clientDto = clientService.updateClient(clientDto,id);
         return ResponseEntity.ok(clientDto);
